@@ -22,9 +22,8 @@ public class Comment {
     @Column(columnDefinition="TEXT")
     private String body;
 
-    @JsonProperty("author")
+    @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "author_id", referencedColumnName = "id")
-    @OneToOne(cascade=CascadeType.ALL)
     private User author;
 
     @JsonProperty("created_at")
